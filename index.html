@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayin Bloom | Wedding Invitation</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #03142e;
+  font-family: Georgia, serif;
+}
+
+#ocean {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+#cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #03142e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1.5s, transform 1.5s;
+}
+
+#cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  cursor: pointer;
+}
+
+#cover.open {
+  opacity: 0;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+
+#invitation {
+  display: none;
+  max-width: 600px;
+  margin: auto;
+}
+
+.page {
+  position: relative;
+  width: 100%;
+}
+
+.page img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.hotspot {
+  position: absolute;
+  display: block;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.form-box {
+  padding: 24px;
+  background: rgba(4, 24, 60, 0.88);
+  color: #fff;
+  text-align: center;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 14px;
+  margin: 7px 0;
+  border: 1px solid #d4af37;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+button.gold {
+  background: linear-gradient(135deg, #fff1b8, #c99a39);
+  color: #071c42;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+footer {
+  text-align: center;
+  color: #e8cb83;
+  padding: 25px;
+  background: #03142e;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<video id="ocean" autoplay muted loop playsinline
+poster="ocean-background.png">
+<source src="ocean-video.mp4" type="video/mp4">
+</video>
+
+<div id="cover">
+<img src="Open%2001-cover.png"
+alt="Tap to Open"
+role="button"
+tabindex="0"
+onclick="openInvitation()"
+onkeydown="if(event.key==='Enter')openInvitation()">
+</div>
+
+<main id="invitation">
+
+<section class="page">
+<img src="02-invitation.png">
+</section>
+
+<section class="page">
+<img src="03-love-story.png">
+</section>
+
+<section class="page">
+<img src="04-event.png">
+</section>
+
+<section class="page">
+<img src="05-location.png">
+
+<a class="hotspot"
+style="left:15%;top:73%;width:35%;height:8%;"
+href="https://www.google.com/maps/search/?api=1&query=Asiana+Grand+Hall+Selayang"
+target="_blank"
+aria-label="Google Maps"></a>
+
+<a class="hotspot"
+style="left:51%;top:73%;width:35%;height:8%;"
+href="https://waze.com/ul?q=Asiana%20Grand%20Hall%20Selayang&navigate=yes"
+target="_blank"
+aria-label="Waze"></a>
+
+</section>
+
+<section class="page">
+<img src="06-rsvp.png">
+</section>
+
+<section class="form-box">
+<h2>Pengesahan Kehadiran</h2>
+
+<input id="guestName"
+placeholder="Nama tetamu">
+
+<select id="attendance">
+<option value="Hadir">Hadir</option>
+<option value="Tidak hadir">Tidak hadir</option>
+</select>
+
+<input id="guestCount"
+type="number"
+min="1"
+placeholder="Bilangan tetamu">
+
+<button class="gold" onclick="sendRSVP()">
+Hantar RSVP
+</button>
+</section>
+
+<section class="page">
+<img src="07-contact.png">
+
+<a class="hotspot"
+style="left:14%;top:37%;width:72%;height:13%;"
+href="https://wa.me/601111617652"
+target="_blank"
+aria-label="WhatsApp Azri"></a>
+
+<a class="hotspot"
+style="left:14%;top:52%;width:72%;height:13%;"
+href="https://wa.me/60182538905"
+target="_blank"
+aria-label="WhatsApp Ain"></a>
+
+<a class="hotspot"
+style="left:19%;top:70%;width:62%;height:9%;"
+href="https://wa.me/60182538905"
+target="_blank"
+aria-label="WhatsApp Sekarang"></a>
+
+</section>
+
+<section class="page">
+<img src="08-gallery.png">
+</section>
+
+<section class="page">
+<img src="09-wishes.png">
+</section>
+
+<section class="form-box">
+<h2>Tinggalkan Ucapan</h2>
+
+<input id="wishName"
+placeholder="Nama anda">
+
+<textarea id="wishText"
+rows="4"
+placeholder="Ucapan dan doa buat pengantin">
+</textarea>
+
+<button class="gold" onclick="sendWish()">
+Hantar Ucapan
+</button>
+</section>
+
+<section class="page">
+<img src="10-gift.png">
+</section>
+
+<section class="page">
+<img src="11-thank-you.png">
+</section>
+
+<footer>
+AYIN BLOOM STUDIO<br>
+Ocean Collection 01<br>
+Digital Wedding Invitation
+</footer>
+
+</main>
+
+<script>
+function openInvitation() {
+  document.getElementById("invitation").style.display = "block";
+  document.getElementById("cover").classList.add("open");
+
+  var video = document.getElementById("ocean");
+  video.play().catch(function(){});
+
+  window.scrollTo(0, 0);
+
+  setTimeout(function() {
+    document.getElementById("cover").style.display = "none";
+  }, 1500);
+}
+
+function sendRSVP() {
+  var name = document.getElementById("guestName").value.trim();
+  var attendance = document.getElementById("attendance").value;
+  var count = document.getElementById("guestCount").value;
+
+  if (!name) {
+    alert("Sila masukkan nama anda.");
+    return;
+  }
+
+  if (attendance === "Hadir" && Number(count) < 1) {
+    alert("Sila masukkan bilangan tetamu.");
+    return;
+  }
+
+  if (attendance === "Tidak hadir") {
+    count = "0";
+  }
+
+  var message =
+    "RSVP Majlis Perkahwinan\n\n" +
+    "Nama: " + name + "\n" +
+    "Kehadiran: " + attendance + "\n" +
+    "Bilangan tetamu: " + count;
+
+  window.open(
+    "https://wa.me/60182538905?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+
+function sendWish() {
+  var name = document.getElementById("wishName").value.trim();
+  var wish = document.getElementById("wishText").value.trim();
+
+  if (!name || !wish) {
+    alert("Sila isi nama dan ucapan.");
+    return;
+  }
+
+  var message =
+    "Ucapan Perkahwinan\n\n" +
+    "Daripada: " + name + "\n\n" +
+    wish;
+
+  window.open(
+    "https://wa.me/60182538905?text=" +
+    encodeURIComponent(message),
+    "_blank"
+  );
+}
+</script>
+
+</body>
+</html>
